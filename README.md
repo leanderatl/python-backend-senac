@@ -117,3 +117,15 @@ unitarios automatizados utilizando Pytest.
 
 [Consultar laboratorio](modulo-04/tipos-de-testes/)
 
+
+## Modulo 01 - Banco de Dados
+
+Revisao pratica consolidada dos fundamentos de SQL,
+modelagem relacional, DDL, DML, DQL e JOINs.
+
+- PostgreSQL 18.
+- Sistema de Pessoas e Veiculos.
+- Relacionamento 1:N.
+- Execucao SQL validada.
+
+[Consultar projeto](modulo-01/banco-de-dados/)
