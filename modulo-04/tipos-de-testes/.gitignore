@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Pytest
+.pytest_cache/
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Cobertura de testes
+.coverage
+htmlcov/
+
+# Configuracoes locais
+.env
+.vscode/
+.idea/

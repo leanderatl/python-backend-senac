@@ -98,3 +98,22 @@ conhecimentos adquiridos durante o curso.
 Leandro Martins Carneiro
 
 GitHub: https://github.com/leanderatl
+
+## Modulo 4 - Testes e Controle de Qualidade
+
+### Laboratorio 01 - Tipos de Testes
+
+Modulo matematico desenvolvido em Python com testes
+unitarios automatizados utilizando Pytest.
+
+- Python 3.12.7
+- Pytest 9.2.0
+- 3 funcoes matematicas
+- 4 funcoes de teste
+- 14 verificacoes funcionais
+- Simulacao e correcao de falhas
+- Teste de excecao por divisao por zero
+- Metodologia DRS/NDRS
+
+[Consultar laboratorio](modulo-04/tipos-de-testes/)
+
