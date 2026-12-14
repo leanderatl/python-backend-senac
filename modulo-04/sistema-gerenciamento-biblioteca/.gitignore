@@ -1,0 +1,23 @@
+# Ambientes virtuais
+.venv/
+venv/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+
+# Testes e cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Configuracoes locais
+.env
+.vscode/
+.idea/
+
+# Arquivos temporarios
+*.tmp
+*.log
+Thumbs.db
+.DS_Store

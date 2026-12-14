@@ -1,0 +1,241 @@
+"""
+Sistema de Gerenciamento de Biblioteca.
+
+Instituição: SENAC
+Curso: Desenvolvimento Web Back-End
+Autor: Leandro Martins Carneiro
+Versão planejada: 1.0.0
+
+Módulo responsável pelas regras de negócio da biblioteca.
+"""
+
+from copy import deepcopy
+from unicodedata import normalize, combining
+
+
+class Biblioteca:
+    """Gerencia os registros e as operações da biblioteca."""
+
+    def __init__(self):
+        """Inicializa uma biblioteca sem registros."""
+        self.livros = []
+        self._proximo_id_livro = 1
+
+    @staticmethod
+    def _validar_texto(valor, campo):
+        """Valida e normaliza campos textuais obrigatórios."""
+        if not isinstance(valor, str) or not valor.strip():
+            raise ValueError(
+                f"O campo {campo} não pode estar vazio "
+                "e deve ser um texto válido."
+            )
+
+        return valor.strip()
+
+    @staticmethod
+    def _normalizar_texto(texto):
+        """Remove diferenças de acentuação e capitalização."""
+        texto = normalize("NFD", texto.casefold())
+
+        return "".join(
+            caractere
+            for caractere in texto
+            if not combining(caractere)
+        )
+
+    @staticmethod
+    def _validar_id(identificador):
+        """Valida identificadores numéricos positivos."""
+        if type(identificador) is not int or identificador <= 0:
+            raise ValueError(
+                "O identificador deve ser um número inteiro positivo."
+            )
+
+    def adicionar_livro(self, titulo, autor, categoria):
+        """RF01: adiciona um livro ao acervo."""
+
+        titulo = self._validar_texto(titulo, "título")
+        autor = self._validar_texto(autor, "autor")
+        categoria = self._validar_texto(categoria, "categoria")
+
+        livro = {
+            "id": self._proximo_id_livro,
+            "titulo": titulo,
+            "autor": autor,
+            "categoria": categoria,
+            "disponivel": True,
+        }
+
+        self.livros.append(livro)
+        self._proximo_id_livro += 1
+
+        return deepcopy(livro)
+
+    def _localizar_livro(self, livro_id):
+        """Localiza internamente um livro pelo identificador."""
+
+        self._validar_id(livro_id)
+
+        for livro in self.livros:
+            if livro["id"] == livro_id:
+                return livro
+
+        raise ValueError(
+            f"Livro com identificador {livro_id} não encontrado."
+        )
+
+    def buscar_livro(self, livro_id):
+        """Retorna uma cópia do registro solicitado."""
+        return deepcopy(self._localizar_livro(livro_id))
+
+    def remover_livro(self, livro_id):
+        """RF02: remove um livro disponível do acervo."""
+
+        livro = self._localizar_livro(livro_id)
+
+        # RN04: livros emprestados não podem ser removidos.
+        if not livro["disponivel"]:
+            raise ValueError(
+                "Não é permitido remover um livro emprestado."
+            )
+
+        self.livros.remove(livro)
+
+        return deepcopy(livro)
+
+    def listar_livros(self):
+        """RF03: retorna todos os livros cadastrados."""
+        return deepcopy(self.livros)
+
+    def listar_disponiveis(self):
+        """RF08: retorna os livros disponíveis para empréstimo."""
+
+        return deepcopy([
+            livro
+            for livro in self.livros
+            if livro["disponivel"]
+        ])
+
+    def pesquisar_livros(self, termo):
+        """RF10: pesquisa por título, autor ou categoria."""
+
+        termo = self._validar_texto(termo, "pesquisa")
+        termo = self._normalizar_texto(termo)
+
+        resultados = []
+
+        for livro in self.livros:
+            campos = (
+                livro["titulo"],
+                livro["autor"],
+                livro["categoria"],
+            )
+
+            if any(
+                termo in self._normalizar_texto(campo)
+                for campo in campos
+            ):
+                resultados.append(livro)
+
+        return deepcopy(resultados)
+
+    def carregar_acervo_demo(self):
+        """Carrega os dez livros do cenário de demonstração."""
+
+        if self.livros or self._proximo_id_livro != 1:
+            raise ValueError(
+                "O acervo de demonstração exige uma biblioteca nova."
+            )
+
+        acervo = [
+            (
+                "O Andar do Bêbado",
+                "Leonard Mlodinow",
+                "Estatística",
+            ),
+            (
+                "O Homem que Calculava",
+                "Malba Tahan",
+                "Matemática",
+            ),
+            (
+                "A Droga da Obediência",
+                "Pedro Bandeira",
+                "Suspense",
+            ),
+            (
+                "O Gato Preto e Outros Contos Extraordinários",
+                "Edgar Allan Poe",
+                "Literatura",
+            ),
+            (
+                "Estudo de Algoritmos — Soluções em C++",
+                "Custódio T. K. Martins e Milton Rodrigues",
+                "Programação",
+            ),
+            (
+                "Fundamentals of Data Engineering",
+                "Joe Reis e Matt Housley",
+                "Engenharia de Dados",
+            ),
+            (
+                "Hands-On Machine Learning",
+                "Aurélien Géron",
+                "Machine Learning",
+            ),
+            (
+                "Learning OpenCV 3",
+                "Adrian Kaehler e Gary Bradski",
+                "Visão Computacional",
+            ),
+            (
+                "Practical Malware Analysis",
+                "Michael Sikorski e Andrew Honig",
+                "Cibersegurança",
+            ),
+            (
+                "The Art of Memory Forensics",
+                "Michael Hale Ligh et al.",
+                "Forense Computacional",
+            ),
+        ]
+
+        for titulo, autor, categoria in acervo:
+            self.adicionar_livro(titulo, autor, categoria)
+
+        return self.listar_livros()
+
+
+def demonstrar_acervo():
+    """Exibe o acervo inicial para validação do desenvolvimento."""
+
+    biblioteca = Biblioteca()
+    biblioteca.carregar_acervo_demo()
+
+    print("\n" + "=" * 65)
+    print("SISTEMA DE GERENCIAMENTO DE BIBLIOTECA")
+    print("SENAC | Projeto Final Integrador")
+    print("=" * 65)
+
+    for livro in biblioteca.listar_livros():
+        print(f"\nID: {livro['id']:03d}")
+        print(f"Título: {livro['titulo']}")
+        print(f"Autor: {livro['autor']}")
+        print(f"Categoria: {livro['categoria']}")
+
+        status = (
+            "Disponível"
+            if livro["disponivel"]
+            else "Emprestado"
+        )
+
+        print(f"Situação: {status}")
+
+    print("\n" + "=" * 65)
+    print(f"Total de livros: {len(biblioteca.listar_livros())}")
+    print(f"Disponíveis: {len(biblioteca.listar_disponiveis())}")
+    print("=" * 65)
+
+
+if __name__ == "__main__":
+    demonstrar_acervo()
