@@ -393,3 +393,27 @@ Projeto Final Integrador — Desenvolvimento Web Back-End.
 SENAC | 2026
 
 [GitHub](https://github.com/leanderatl)
+
+## Validação final do projeto
+
+- Testes automatizados: 114/114 aprovados.
+- Cobertura Windows: 98,49%.
+- Cobertura Ubuntu: 98,49%.
+- Quality Gate: aprovado (mínimo de 90%).
+- GitHub Actions: execução bem-sucedida.
+- Bandit: nenhum achado de severidade média ou alta.
+- pip-audit: nenhuma vulnerabilidade conhecida reportada.
+- Code Review: parecer favorável ao escopo acadêmico.
+- Pull Request #1: integrado à branch main.
+
+### Evidência da integração contínua
+
+![Cobertura CI Ubuntu](assets/screenshots/07-cobertura-ci-ubuntu.png)
+
+[Pull Request #1](https://github.com/leanderatl/python-backend-senac/pull/1)
+
+### Limitações técnicas
+
+O sistema utiliza armazenamento em memória, sem persistência,
+concorrência ou garantias transacionais formais.
+Esses recursos estão fora do escopo acadêmico atual.
