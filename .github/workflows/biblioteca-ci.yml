@@ -1,0 +1,82 @@
+name: Biblioteca Digital - CI
+
+on:
+  push:
+    branches:
+      - main
+      - feature/projeto-final-biblioteca
+    paths:
+      - 'modulo-04/sistema-gerenciamento-biblioteca/**'
+      - '.github/workflows/biblioteca-ci.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'modulo-04/sistema-gerenciamento-biblioteca/**'
+      - '.github/workflows/biblioteca-ci.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Tests and Quality Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: modulo-04/sistema-gerenciamento-biblioteca
+
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      NO_COLOR: '1'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: modulo-04/sistema-gerenciamento-biblioteca/requirements.txt
+
+      - name: Verify Python version
+        run: python --version
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Prepare reports directory
+        run: mkdir -p reports
+
+      - name: Run tests and enforce coverage
+        run: |
+          python -m pytest \
+            test_biblioteca.py \
+            test_biblioteca_e2e.py \
+            --tb=short \
+            --junitxml=reports/junit.xml \
+            --cov=biblioteca \
+            --cov-config=.coveragerc \
+            --cov-report=term-missing \
+            --cov-report=xml:reports/coverage.xml \
+            --cov-report=html:reports/coverage_html \
+            --cov-fail-under=90
+
+      - name: Upload quality reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: biblioteca-quality-reports
+          path: modulo-04/sistema-gerenciamento-biblioteca/reports/
+          retention-days: 14
+          if-no-files-found: warn
