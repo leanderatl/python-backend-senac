@@ -29,23 +29,25 @@ implementados e às respectivas evidências de testes.
 
 ## 3. Requisitos não funcionais
 
-| Aspecto | Evidência | Status |
-|---|---|---|
-| Usabilidade | Interface Rich e testes funcionais | Validado no escopo acadêmico |
-| Validação de entradas | Testes unitários e de integração | DRS |
-| Tratamento de exceções | Testes de erros e recuperação | DRS |
-| Integridade dos registros | Testes de consistência | DRS |
-| Modularidade e documentação | Código organizado em classes e métodos | Revisão final pendente |
-| Compatibilidade | Python 3.12 e dependências verificadas | DRS |
-| Testes automatizados | Pytest: 114 casos aprovados | DRS |
-| Versionamento | Git: seis commits locais | DRS |
-| Dados demonstrativos | Acervo e usuários de demonstração | Revisão final pendente |
-| Desempenho | 30 cenários, 900 medições, máximo de 21,1673 ms | DRS - Operações internas |
-| Cobertura de código | 391 de 397 instruções cobertas | DRS |
-| Integração contínua | GitHub Actions | Pendente |
-| Revisão de código | Parecer técnico e dívida técnica documentada | DRS - Escopo acadêmico |
-| Regressão | Execuções consolidadas | DRS |
-| Quality Gate | Cobertura de 98,49% e 114 testes aprovados | DRS local - CI pendente |
+| ID | Aspecto | Evidência | Status |
+|---|---|---|---|
+| RNF01 | Usabilidade | Interface Rich e testes funcionais | Validado no escopo acadêmico |
+| RNF02 | Validação de entradas | Testes unitários e de integração | DRS |
+| RNF03 | Tratamento de exceções | Testes de erros e recuperação | DRS |
+| RNF04 | Integridade dos registros | Testes de consistência | DRS no escopo testado |
+| RNF05 | Modularidade e documentação | Classes, métodos e Code Review | Revisão documental final pendente |
+| RNF06 | Compatibilidade | Python 3.12 e dependências verificadas | DRS |
+| RNF07 | Testes automatizados | Pytest: 114 casos aprovados | DRS |
+| RNF08 | Versionamento | Sete commits locais na implementação de referência | Publicação pendente |
+| RNF09 | Dados fictícios | Registros demonstrativos | Revisão final de privacidade pendente |
+| RNF10 | Desempenho | 30 cenários, 900 medições, máximo de 21,1673 ms | DRS - Operações internas |
+| RNF11 | Níveis de teste | Testes unitários, integração e E2E | DRS |
+| RNF12 | Cobertura de código | 391 de 397 instruções cobertas: 98,49% | DRS |
+| RNF13 | Integração contínua | GitHub Actions | Pendente |
+| RNF14 | Revisão de código | Parecer técnico e dívida técnica documentada | DRS - Escopo acadêmico |
+| RNF15 | Regressão | Execuções consolidadas | DRS |
+| RNF16 | Quality Gate | Cobertura de 98,49% e 114 testes aprovados | DRS local - CI pendente |
+
 
 ## 4. Indicadores
 
