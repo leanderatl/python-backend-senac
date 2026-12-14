@@ -22,6 +22,8 @@ class Biblioteca:
         self._proximo_id_livro = 1
         self.usuarios = []
         self._proximo_id_usuario = 1
+        self.emprestimos = []
+        self._proximo_id_emprestimo = 1
 
     @staticmethod
     def _validar_texto(valor, campo):
@@ -268,6 +270,162 @@ class Biblioteca:
             self.registrar_usuario(nome)
 
         return self.listar_usuarios()
+
+
+    def registrar_emprestimo(self, livro_id, usuario_id):
+        """RF06: registra o empréstimo de um livro disponível."""
+
+        livro = self._localizar_livro(livro_id)
+        usuario = self._localizar_usuario(usuario_id)
+
+        # RN03: somente livros disponíveis podem ser emprestados.
+        if not livro["disponivel"]:
+            raise ValueError(
+                "O livro não está disponível para empréstimo."
+            )
+
+        # RN08: impedir empréstimos ativos duplicados.
+        if any(
+            emprestimo["livro_id"] == livro_id
+            and emprestimo["status"] == "ativo"
+            for emprestimo in self.emprestimos
+        ):
+            raise ValueError(
+                "O livro já possui um empréstimo ativo."
+            )
+
+        emprestimo = {
+            "id": self._proximo_id_emprestimo,
+            "livro_id": livro["id"],
+            "usuario_id": usuario["id"],
+            "titulo_livro": livro["titulo"],
+            "nome_usuario": usuario["nome"],
+            "status": "ativo",
+        }
+
+        self.emprestimos.append(emprestimo)
+
+        livro["disponivel"] = False
+        self._proximo_id_emprestimo += 1
+
+        return deepcopy(emprestimo)
+
+    def _localizar_emprestimo(self, emprestimo_id):
+        """Localiza internamente um empréstimo pelo identificador."""
+
+        self._validar_id(emprestimo_id)
+
+        for emprestimo in self.emprestimos:
+            if emprestimo["id"] == emprestimo_id:
+                return emprestimo
+
+        raise ValueError(
+            f"Empréstimo com identificador {emprestimo_id} "
+            "não encontrado."
+        )
+
+    def buscar_emprestimo(self, emprestimo_id):
+        """Retorna uma cópia do empréstimo solicitado."""
+
+        return deepcopy(
+            self._localizar_emprestimo(emprestimo_id)
+        )
+
+    def registrar_devolucao(self, emprestimo_id):
+        """RF07: registra a devolução de um livro emprestado."""
+
+        emprestimo = self._localizar_emprestimo(
+            emprestimo_id
+        )
+
+        if emprestimo["status"] != "ativo":
+            raise ValueError(
+                "Este empréstimo já foi devolvido."
+            )
+
+        livro = self._localizar_livro(
+            emprestimo["livro_id"]
+        )
+
+        # RN06: disponibilizar novamente o livro.
+        emprestimo["status"] = "devolvido"
+        livro["disponivel"] = True
+
+        return deepcopy(emprestimo)
+
+    def listar_emprestados(self):
+        """RF09: retorna os livros atualmente emprestados."""
+
+        return deepcopy([
+            livro
+            for livro in self.livros
+            if not livro["disponivel"]
+        ])
+
+    def listar_emprestimos(self, somente_ativos=False):
+        """Retorna o histórico ou somente empréstimos ativos."""
+
+        if somente_ativos:
+            return deepcopy([
+                emprestimo
+                for emprestimo in self.emprestimos
+                if emprestimo["status"] == "ativo"
+            ])
+
+        return deepcopy(self.emprestimos)
+
+    def consultar_emprestimos_usuario(
+        self,
+        usuario_id,
+        somente_ativos=False
+    ):
+        """Consulta os empréstimos de um usuário cadastrado."""
+
+        self._localizar_usuario(usuario_id)
+
+        return deepcopy([
+            emprestimo
+            for emprestimo in self.emprestimos
+            if emprestimo["usuario_id"] == usuario_id
+            and (
+                not somente_ativos
+                or emprestimo["status"] == "ativo"
+            )
+        ])
+
+    def carregar_emprestimos_demo(self):
+        """Registra três empréstimos no cenário de demonstração."""
+
+        if self.emprestimos or self._proximo_id_emprestimo != 1:
+            raise ValueError(
+                "A carga exige um histórico inicial vazio."
+            )
+
+        registros = [
+            (2, 1),
+            (3, 2),
+            (8, 3),
+        ]
+
+        # Validar todos os registros antes de alterar o acervo.
+        for livro_id, usuario_id in registros:
+            livro = self._localizar_livro(livro_id)
+            self._localizar_usuario(usuario_id)
+
+            if not livro["disponivel"]:
+                raise ValueError(
+                    "O acervo não está disponível para a carga."
+                )
+
+        for livro_id, usuario_id in registros:
+            self.registrar_emprestimo(
+                livro_id,
+                usuario_id
+            )
+
+        return self.listar_emprestimos(
+            somente_ativos=True
+        )
 
 
 def demonstrar_acervo():
