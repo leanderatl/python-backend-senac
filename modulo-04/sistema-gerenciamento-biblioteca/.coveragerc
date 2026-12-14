@@ -1,0 +1,9 @@
+[run]
+source = biblioteca
+patch = subprocess
+parallel = True
+
+[report]
+precision = 2
+fail_under = 90
+show_missing = True
