@@ -20,6 +20,8 @@ class Biblioteca:
         """Inicializa uma biblioteca sem registros."""
         self.livros = []
         self._proximo_id_livro = 1
+        self.usuarios = []
+        self._proximo_id_usuario = 1
 
     @staticmethod
     def _validar_texto(valor, campo):
@@ -204,6 +206,68 @@ class Biblioteca:
             self.adicionar_livro(titulo, autor, categoria)
 
         return self.listar_livros()
+
+
+    def registrar_usuario(self, nome):
+        """RF04: registra um novo usuário da biblioteca."""
+
+        nome = self._validar_texto(nome, "nome")
+
+        usuario = {
+            "id": self._proximo_id_usuario,
+            "nome": nome,
+        }
+
+        self.usuarios.append(usuario)
+        self._proximo_id_usuario += 1
+
+        return deepcopy(usuario)
+
+    def _localizar_usuario(self, usuario_id):
+        """Localiza internamente um usuário pelo identificador."""
+
+        self._validar_id(usuario_id)
+
+        for usuario in self.usuarios:
+            if usuario["id"] == usuario_id:
+                return usuario
+
+        raise ValueError(
+            f"Usuário com identificador {usuario_id} não encontrado."
+        )
+
+    def buscar_usuario(self, usuario_id):
+        """Retorna uma cópia do usuário solicitado."""
+
+        return deepcopy(
+            self._localizar_usuario(usuario_id)
+        )
+
+    def listar_usuarios(self):
+        """RF05: retorna todos os usuários cadastrados."""
+
+        return deepcopy(self.usuarios)
+
+    def carregar_usuarios_demo(self):
+        """Carrega cinco usuários para demonstração."""
+
+        if self.usuarios or self._proximo_id_usuario != 1:
+            raise ValueError(
+                "A carga de usuários exige uma lista inicial vazia."
+            )
+
+        nomes = [
+            "Samara Campbell",
+            "Mariana Costa",
+            "Lucas Ferreira",
+            "Beatriz Oliveira",
+            "Gabriel Santos",
+        ]
+
+        for nome in nomes:
+            self.registrar_usuario(nome)
+
+        return self.listar_usuarios()
 
 
 def demonstrar_acervo():
