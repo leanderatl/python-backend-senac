@@ -1,5 +1,7 @@
 # Desenvolvimento Web Back-End — SENAC
 
+![GitHub Actions](https://github.com/leanderatl/python-backend-senac/actions/workflows/biblioteca-ci.yml/badge.svg?branch=main)
+
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-336791?logo=postgresql)
 ![Flask](https://img.shields.io/badge/Flask-Back--End-black?logo=flask)
@@ -155,16 +157,21 @@ técnica e versionamento.
 | Testes automatizados | 114/114 |
 | Testes End-to-End | 12/12 |
 | Cobertura de código | 98,49% |
-| Instruções cobertas | 391/397 |
+| Linhas de código cobertas | 391/397 |
 | Cenários de desempenho aprovados | 30/30 |
 | Medições de desempenho | 900 |
 | Maior latência interna observada | 21,1673 ms |
 | Quality Gate local | Aprovado |
-| Integração contínua | Pendente |
+| Integração contínua | Implementada e validada |
+| Quality Gate CI | Aprovado |
+| Ambientes validados | Windows e Ubuntu |
+| Bandit - achados médios e altos | 0 |
+| pip-audit - vulnerabilidades conhecidas | 0 reportadas |
+| Code Review | Parecer favorável |
+| Pull Request #1 | Integrado à main |
+| Entrega acadêmica | 14/12/2026 |
 
-Os resultados correspondem à implementação validada
-localmente no commit `1731824` e reconfirmada durante
-a consolidação documental.
+Os resultados foram validados localmente no Windows e reconfirmados no Ubuntu por meio do GitHub Actions.
 
 ### Evolução da cobertura
 
@@ -247,6 +254,9 @@ sem autenticação, banco de dados persistente ou APIs externas.
 ```text
 python-backend-senac/
 |-- README.md
+|-- .github/
+|   `-- workflows/
+|       `-- biblioteca-ci.yml
 |-- modulo-01/
 |   `-- banco-de-dados/
 |       |-- README.md
@@ -289,6 +299,7 @@ python-backend-senac/
         |-- relatorio_code_review.md
         |-- relatorio_desempenho.md
         |-- relatorio_quality_gate.md
+        |-- meu_projeto_github.txt
         `-- assets/
             `-- screenshots/
 ```
